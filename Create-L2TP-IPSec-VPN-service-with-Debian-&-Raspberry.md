@@ -17,7 +17,7 @@ Install necessary packages\
         ike=aes256-sha1,aes128-sha1,3des-sha1
         esp=aes256-sha1,aes128-sha1,3des-sha1
         type=transport
-        left=<domain name>
+        left=<local ip>
         leftprotoport=17/1701
         right=%any
         rightprotoport=17/%any`
