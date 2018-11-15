@@ -6,8 +6,8 @@ Install necessary packages\
 `apt-get install xl2tpd strongswan ufw`
 
 * ### IPSec service config using strongswan
-/etc/ipsec.conf
-conn anygw
+**/etc/ipsec.conf**
+`conn anygw
         dpdaction=clear
         authby=secret
         auto=add
@@ -20,7 +20,7 @@ conn anygw
         left=xxx.xxx.com
         leftprotoport=17/1701
         right=%any
-        rightprotoport=17/%any
+        rightprotoport=17/%any`
 
 * ### L2TP+PPP service config using xl2tpd/pptpd
 * ### Firewall config using ufw
