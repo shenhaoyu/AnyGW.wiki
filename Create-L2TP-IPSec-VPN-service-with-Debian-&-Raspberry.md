@@ -28,6 +28,46 @@ Install necessary packages\
 
 
 * ### L2TP+PPP service config using xl2tpd/pptpd
+
+**/etc/xl2tpd/xl2tpd.conf**
+`[global]`
+`access control = no`
+`ipsec saref = yes`
+`saref refinfo = 30`
+
+`[lns default]`
+`ip range = 192.168.9.2-192.168.9.100`
+`local ip = 192.168.9.1`
+`require chap = yes`
+`refuse pap = yes`
+`require authentication = yes`
+`name = AnyGW`
+`ppp debug = yes`
+`pppoptfile = /etc/ppp/options.xl2tpd`
+`length bit = yes`
+
+**/etc/ppp/options.xl2tpd**
+`name xl2tpd`
+`ipcp-accept-local`
+`ipcp-accept-remote`
+`ms-dns  8.8.8.8`
+`ms-wins 8.8.8.8`
+`auth`
+`noccp`
+`crtscts`
+`idle 1800`
+`mtu 1410`
+`mru 1410`
+`nodefaultroute`
+`debug`
+`lock`
+`proxyarp`
+`connect-delay 5000`
+
+**/etc/ppp/chap-secrets**
+`# client        server  secret                  IP addresses`
+`<username>       *       <password>          *`
+
 * ### Firewall config using ufw
 **/etc/ufw/before.rules**
 `# NAT table rule`
@@ -46,6 +86,9 @@ Install necessary packages\
 **/etc/ufw/sysctl.conf**
 `net/ipv4/ip_forward=1`
 
+**# ufw allow 22**
+**# ufw allow 500**
+**# ufw allow 4500**
 **# service ufw restart**
 
 ## Raspberry Client
