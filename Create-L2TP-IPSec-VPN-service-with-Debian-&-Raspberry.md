@@ -94,6 +94,7 @@ Install necessary packages\
 ## Raspberry Client
 * ### Raspbian wifi setup
 * ### Raspbian L2TP/IPSec client setup
+TODO: ppp0 -> ppp1
 
 ## Traffic optimization
 
