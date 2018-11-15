@@ -6,7 +6,21 @@ Install necessary packages\
 `apt-get install xl2tpd strongswan ufw`
 
 * ### IPSec service config using strongswan
-
+/etc/ipsec.conf
+conn anygw
+        dpdaction=clear
+        authby=secret
+        auto=add
+        keyingtries=3
+        ikelifetime=8h
+        keylife=1h
+        ike=aes256-sha1,aes128-sha1,3des-sha1
+        esp=aes256-sha1,aes128-sha1,3des-sha1
+        type=transport
+        left=xxx.xxx.com
+        leftprotoport=17/1701
+        right=%any
+        rightprotoport=17/%any
 
 * ### L2TP+PPP service config using xl2tpd/pptpd
 * ### Firewall config using ufw
