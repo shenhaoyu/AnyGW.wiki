@@ -17,10 +17,15 @@ Install necessary packages\
         ike=aes256-sha1,aes128-sha1,3des-sha1
         esp=aes256-sha1,aes128-sha1,3des-sha1
         type=transport
-        left=xxx.xxx.com
+        left=<domain name>
         leftprotoport=17/1701
         right=%any
         rightprotoport=17/%any`
+
+**/etc/ipsec.secrets**
+`<local ip> %any : PSK "anygw"`
+
+
 
 * ### L2TP+PPP service config using xl2tpd/pptpd
 * ### Firewall config using ufw
@@ -37,6 +42,11 @@ Install necessary packages\
 `*mangle`
 `-A FORWARD -o eth0 -p tcp -m tcp --tcp-flags SYN,RST SYN -m tcpmss --mss 1361:1536 -j TCPMSS --set-mss 1360`
 `COMMIT`
+
+**/etc/ufw/sysctl.conf**
+`net/ipv4/ip_forward=1`
+
+**# service ufw restart**
 
 ## Raspberry Client
 * ### Raspbian wifi setup
