@@ -3,6 +3,8 @@ ufw allow ssh
 ufw allow l2tp
 ufw enable
 root@cn2:/etc/ppp# vim /etc/ufw/before.rules 
+root@cn2:~# vim /etc/default/ufw
+DEFAULT_FORWARD_POLICY="ACCEPT"
 
 # sysctl
 vim /etc/sysctl.conf
