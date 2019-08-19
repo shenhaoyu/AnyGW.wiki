@@ -105,7 +105,6 @@ net/ipv4/ip_forward=1
 > root@:# service ufw restart  
 
 ---
-
 ## Raspberry Client
 * ### Raspbian wifi setup
 * ### Raspbian L2TP/IPSec client setup
