@@ -98,7 +98,7 @@ COMMIT
 ```
 net/ipv4/ip_forward=1
 ```
-
+> root@:# sysctl - p  
 > root@:# ufw allow 22  
 > root@:# ufw allow 500  
 > root@:# ufw allow 4500  
