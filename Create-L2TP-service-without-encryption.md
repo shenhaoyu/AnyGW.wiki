@@ -1,5 +1,7 @@
 Create L2TP service without encryption
 
+# Debian Server
+
 > root@:# apt-get install xl2tpd ufw
 
 **/etc/ufw/before.rules**
@@ -76,4 +78,21 @@ connect-delay 5000
 ```
 # client        server  secret                  IP addresses
 <username>       *       <password>          *
+```
+
+# OpenWrt Client
+Install xl2tpd package and setup the autoreconnect network interface
+
+> root@OpenWrt:~# opkg install xl2tpd
+
+**/etc/config/network**
+```
+config interface '<interface_name>'
+        option proto 'l2tp'
+        option username '<username>'
+        option ipv6 'auto'
+        option password '<password>'
+        option server '<service_address>'
+        option checkup_interval '10'
+        option defaultroute '0'
 ```
