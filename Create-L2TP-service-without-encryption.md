@@ -64,7 +64,7 @@ ms-wins 8.8.8.8
 noccp
 auth
 crtscts
-idle 1800
+idle 86400
 mtu 1410
 mru 1410
 nodefaultroute
