@@ -29,4 +29,4 @@ If you want to rebuild the ipset list, firstly delete the mark rule
 Then destroy the ipset list, 
 > root@OpenWrt:# ipset destroy chinaip
 
-and goto the begining util Step 5.
+and goto the begining util Step 3.
