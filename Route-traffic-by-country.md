@@ -30,3 +30,47 @@ Then destroy the ipset list,
 > root@OpenWrt:# ipset destroy chinaip
 
 and goto the begining util Step 3.
+
+## Automate a littel bit the command
+
+**root@OpenWrt:~# cat ./build-china-ipset.sh**
+```
+#!/bin/sh
+
+# Build China IP List
+#rm /root/delegated-apnic-latest
+#rm /root/chinaip
+#wget http://ftp.apnic.net/stats/apnic/delegated-apnic-latest -O /root/delegated-apnic-latest
+#cat /root/delegated-apnic-latest | awk -F '|' '/CN/&&/ipv4/ {print $4 "/" 32-log($5)/log(2)}' | cat > /root/chinaip
+
+# Delete Iptables rule and IPSet chinaip
+iptables -D PREROUTING -t mangle -m set --match-set chinaip dst -j MARK --set-mark 1
+ipset destroy chinaip
+
+# Create IPSet chinaip
+ipset create chinaip hash:net --hashsize 20000
+cat /root/chinaip | awk '{system("ipset add chinaip " $1)}'
+
+# Add Iptables rule and chinaip mark
+iptables -I PREROUTING -t mangle -m set --match-set chinaip dst -j MARK --set-mark 1
+ip rule add prio 100 fwmark 1 lookup 100
+
+# Route marked chinaip traffic to l2tp vpn
+ip route add table 100 default dev l2tp-anygwcn2
+```
+
+**root@OpenWrt:~# cat /etc/hotplug.d/iface/98-build-ipset-chinaip**
+```
+#!/bin/sh
+
+[ "${ACTION}" = "ifup" -a "${DEVICE}" = "eth0" ] && {
+    logger -t hotplug "Build China IP Set & Rule Device: ${DEVICE} Action: ${ACTION} Interface: ${INTERFACE}"
+    /root/build-china-ipset.sh
+}
+
+
+[ "${ACTION}" = "ifup" -a "${DEVICE}" = "l2tp-anygwcn2" ] && {
+    logger -t hotplug "Add China IP Set Route Device: ${DEVICE} Action: ${ACTION} Interface: ${INTERFACE}"
+    ip route add table 100 default dev l2tp-anygwcn2
+}
+```
