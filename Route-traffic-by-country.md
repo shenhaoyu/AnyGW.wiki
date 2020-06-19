@@ -38,10 +38,10 @@ and goto the begining util Step 3.
 #!/bin/sh
 
 # Build China IP List
-#rm /root/delegated-apnic-latest
-#rm /root/chinaip
-#wget http://ftp.apnic.net/stats/apnic/delegated-apnic-latest -O /root/delegated-apnic-latest
-#cat /root/delegated-apnic-latest | awk -F '|' '/CN/&&/ipv4/ {print $4 "/" 32-log($5)/log(2)}' | cat > /root/chinaip
+rm /root/delegated-apnic-latest
+rm /root/chinaip
+wget http://ftp.apnic.net/stats/apnic/delegated-apnic-latest -O /root/delegated-apnic-latest
+cat /root/delegated-apnic-latest | awk -F '|' '/CN/&&/ipv4/ {print $4 "/" 32-log($5)/log(2)}' | cat > /root/chinaip
 
 # Delete Iptables rule and IPSet chinaip
 iptables -D PREROUTING -t mangle -m set --match-set chinaip dst -j MARK --set-mark 1
