@@ -186,6 +186,7 @@ Client Certificate & Key
 
 > root@:/etc/openvpn/easy-rsa# cp keys/* /etc/openvpn/keys/  
 > root@:/etc/openvpn# gunzip -c /usr/share/doc/openvpn/examples/sample-config-files/server.conf.gz> /etc/openvpn/server.conf  
+
 Mainly change keys information and some customized rules
 
 ---
