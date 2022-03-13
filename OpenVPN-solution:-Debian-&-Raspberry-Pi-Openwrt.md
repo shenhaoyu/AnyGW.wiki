@@ -223,4 +223,6 @@ verb 3
 
 Configure Interface and Firewall in OpenWrt via Luci (a litte bit complicated)
 
-
+https://openwrt.org/docs/guide-user/services/vpn/openvpn/client-luci
+https://www.vpnunlimited.com/fr/help/manuals/openvpn-openwrt
+https://support.nordvpn.com/Connectivity/Router/1047411192/OpenWRT-CI-setup-with-NordVPN.htm
