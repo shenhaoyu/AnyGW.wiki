@@ -221,6 +221,6 @@ comp-lzo
 verb 3
 ```
 
-Create a new interface 
+Configure Interface and Firewall in OpenWrt via Luci (a litte bit complicated)
 
 
