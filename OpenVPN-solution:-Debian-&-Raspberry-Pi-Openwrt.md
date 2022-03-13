@@ -223,6 +223,8 @@ verb 3
 
 Configure Interface and Firewall in OpenWrt via Luci (a litte bit complicated)
 
+1 remaining issue: only can force all traffic to VPN, but can not apply route traffic by country method
+
 https://openwrt.org/docs/guide-user/services/vpn/openvpn/client-luci
 https://www.vpnunlimited.com/fr/help/manuals/openvpn-openwrt
 https://support.nordvpn.com/Connectivity/Router/1047411192/OpenWRT-CI-setup-with-NordVPN.htm
