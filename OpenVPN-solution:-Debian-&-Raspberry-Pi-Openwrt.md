@@ -189,6 +189,34 @@ Client Certificate & Key
 
 Mainly change keys information and some customized rules
 
+### Firewall Config
+
+/etc/ufw/before.rules
+```
+-A POSTROUTING -s 10.8.0.0/24 -o eth0 -j MASQUERADE
+```
+> root@:~# ufw allow 1194/udp
+
 ---
 
 ## Client
+
+Import client.conf to OpenWRT LuCi, pay attention to cipher
+```
+client
+dev tun
+proto udp
+remote server_name 1194
+resolv-retry infinite
+nobind
+user nobody
+group nogroup
+persist-key
+persist-tun
+ca ca.crt
+cert client_name.crt
+key client_name.key
+cipher BF-CBC
+comp-lzo
+verb 3
+```
