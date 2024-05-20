@@ -239,3 +239,8 @@ https://support.nordvpn.com/Connectivity/Router/1047411192/OpenWRT-CI-setup-with
 ```
 Certificate is to be certified until Aug 23 18:30:45 2026 GMT (825 days)
 ```
+> root@:/etc/openvpn/easy-rsa# openvpn --genkey --secret ta.key  
+> root@:/etc/openvpn/easy-rsa# cp pki/ca.crt ../server/  
+> root@:/etc/openvpn/easy-rsa# cp pki/issued/fr1.xxxxx.com.crt ../server/  
+> root@:/etc/openvpn/easy-rsa# cp ta.key ../server/  
+
