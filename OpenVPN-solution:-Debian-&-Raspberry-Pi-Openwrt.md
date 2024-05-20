@@ -1,6 +1,6 @@
 ## Server
 ### Install OpenVPN
-> root@:# apt-get install openvpn
+> root@:# apt-get install openvpn easy-rsa
 
 ### Prepare environment
 > root@:# cp -r /usr/share/easy-rsa/ /etc/openvpn/  
