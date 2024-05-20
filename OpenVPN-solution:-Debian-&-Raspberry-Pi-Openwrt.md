@@ -233,14 +233,27 @@ https://support.nordvpn.com/Connectivity/Router/1047411192/OpenWRT-CI-setup-with
 # Ubuntu Server
 
 > root@:/etc/openvpn/easy-rsa# ./easyrsa build-ca nopass  
-> root@:/etc/openvpn/easy-rsa# ./easyrsa gen-req fr1.xxxxx.com nopass  
-> root@:/etc/openvpn/easy-rsa# ./easyrsa import-req ./pki/reqs/fr1.xxxxx.com.req server  
+## Server
+> root@:/etc/openvpn/easy-rsa# ./easyrsa gen-req fr1.xxxxx.com nopass    
 > root@:/etc/openvpn/easy-rsa# ./easyrsa sign-req server fr1.xxxxx.com  
 ```
 Certificate is to be certified until Aug 23 18:30:45 2026 GMT (825 days)
 ```
 > root@:/etc/openvpn/easy-rsa# openvpn --genkey --secret ta.key  
-> root@:/etc/openvpn/easy-rsa# cp pki/ca.crt ../server/  
-> root@:/etc/openvpn/easy-rsa# cp pki/issued/fr1.xxxxx.com.crt ../server/  
 > root@:/etc/openvpn/easy-rsa# cp ta.key ../server/  
+> root@:/etc/openvpn/easy-rsa# cp pki/ca.crt ../server/ 
+> root@:/etc/openvpn/easy-rsa# cp pki/private/fr1.xxxxx.com.key ../server/  
+> root@:/etc/openvpn/easy-rsa# cp pki/issued/fr1.xxxxx.com.crt ../server/  
+
+## Client
+> root@:/etc/openvpn/easy-rsa# ./easyrsa gen-req phone nopass  
+> root@:/etc/openvpn/easy-rsa# ./easyrsa sign-req client phone  
+> root@:/etc/openvpn/easy-rsa# cp ta.key ../server/  
+> root@:/etc/openvpn/easy-rsa# cp pki/ca.crt ../server/ 
+> root@:/etc/openvpn/easy-rsa# cp pki/private/phone.key ../client/  
+> root@:/etc/openvpn/easy-rsa# cp pki/issued/phone.crt ../client/  
+
+## Configure OpenVPN
+> root@:/etc/openvpn/# cp /usr/share/doc/openvpn/examples/sample-config-files/server.conf ./server/  
+
 
