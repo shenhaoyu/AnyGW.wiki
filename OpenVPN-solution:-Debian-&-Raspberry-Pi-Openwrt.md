@@ -235,7 +235,7 @@ https://support.nordvpn.com/Connectivity/Router/1047411192/OpenWRT-CI-setup-with
 > root@:/etc/openvpn/easy-rsa# ./easyrsa build-ca nopass  
 > root@:/etc/openvpn/easy-rsa# ./easyrsa gen-req fr1.xxxxx.com nopass  
 > root@:/etc/openvpn/easy-rsa# ./easyrsa import-req ./pki/reqs/fr1.xxxxx.com.req server  
-> root@:/etc/openvpn/easy-rsa# ./easyrsa sign-req server fr1.anygw.com  
+> root@:/etc/openvpn/easy-rsa# ./easyrsa sign-req server fr1.xxxxx.com  
 ```
 Certificate is to be certified until Aug 23 18:30:45 2026 GMT (825 days)
 ```
