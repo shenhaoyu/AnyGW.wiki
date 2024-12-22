@@ -1,0 +1,79 @@
+### Install
+```
+root@cn3:~# apt-get install wireguard
+root@cn3:~# cd /etc/wireguard/
+```
+### Generate Server & Client Keys
+```
+root@cn3:/etc/wireguard# wg genkey | sudo tee /etc/wireguard/private.key
+SERVER PRIVATE KEY
+root@cn3:/etc/wireguard# sudo chmod go= /etc/wireguard/private.key
+root@cn3:/etc/wireguard# sudo cat /etc/wireguard/private.key | wg pubkey | sudo tee /etc/wireguard/public.key
+SERVER PUBLIC KEY
+
+
+root@cn3:/etc/wireguard# wg genkey | tee client_beta_private.key
+CLIENT PRIVATE KEY
+root@cn3:/etc/wireguard#
+root@cn3:/etc/wireguard# cat client_beta_private.key | wg pubkey | tee client_beta_public.key
+CLIENT PUBLIC KEY
+```
+
+### Configuration
+```
+root@cn3:/etc/wireguard# cat wg0.conf
+[Interface]
+PrivateKey = SERVER PRIVATE KEY
+Address = 10.0.0.1/24
+ListenPort = 51820
+
+[Peer]
+PublicKey = CLIENT PUBLIC KEY
+AllowedIPs = 10.0.0.2/32
+
+root@cn3:/etc/wireguard# cat client_beta.conf
+[Interface]
+PrivateKey = CLIENT PRIVATE KEY
+Address = 10.0.0.2/32
+
+[Peer]
+PublicKey = SERVICE PUBLIC KEY
+Endpoint = cn3.anygw.com:51820
+AllowedIPs = 10.0.0.0/24
+```
+
+### UFW Rules
+```
+root@cn3:/etc/wireguard# ufw allow 51820/udp
+```
+
+
+### Start Process
+```
+root@cn3:/etc/wireguard# systemctl enable wg-quick@wg0
+Created symlink /etc/systemd/system/multi-user.target.wants/wg-quick@wg0.service → /lib/systemd/system/wg-quick@.service.
+root@cn3:/etc/wireguard#
+root@cn3:/etc/wireguard# systemctl start wg-quick@wg0
+root@cn3:/etc/wireguard# systemctl status wg-quick@wg0
+● wg-quick@wg0.service - WireGuard via wg-quick(8) for wg0
+     Loaded: loaded (/lib/systemd/system/wg-quick@.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2024-12-23 06:05:00 CST; 17s ago
+       Docs: man:wg-quick(8)
+             man:wg(8)
+             https://www.wireguard.com/
+             https://www.wireguard.com/quickstart/
+             https://git.zx2c4.com/wireguard-tools/about/src/man/wg-quick.8
+             https://git.zx2c4.com/wireguard-tools/about/src/man/wg.8
+    Process: 3967 ExecStart=/usr/bin/wg-quick up wg0 (code=exited, status=0/SUCCESS)
+   Main PID: 3967 (code=exited, status=0/SUCCESS)
+        CPU: 39ms
+
+Dec 23 06:05:00 cn3 systemd[1]: Starting wg-quick@wg0.service - WireGuard via wg-quick(8) for wg0...
+Dec 23 06:05:00 cn3 wg-quick[3967]: [#] ip link add wg0 type wireguard
+Dec 23 06:05:00 cn3 wg-quick[3967]: [#] wg setconf wg0 /dev/fd/63
+Dec 23 06:05:00 cn3 wg-quick[3967]: [#] ip -4 address add 10.0.0.1/24 dev wg0
+Dec 23 06:05:00 cn3 wg-quick[3967]: [#] ip link set mtu 1420 up dev wg0
+Dec 23 06:05:00 cn3 systemd[1]: Finished wg-quick@wg0.service - WireGuard via wg-quick(8) for wg0.
+```
+
+### Copy client_beta.conf to client server.
