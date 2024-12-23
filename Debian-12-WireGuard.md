@@ -90,6 +90,9 @@ Dec 23 06:05:00 cn3 systemd[1]: Finished wg-quick@wg0.service - WireGuard via wg
 
 ### Add New Peer
 ```
+wg genkey | tee client_beta_private.key 
+cat client_beta_private.key | wg pubkey | tee client_beta_public.key
+or
 wg genkey | tee peer2_privatekey | wg pubkey > peer2_publickey
 /etc/wireguard/wg0.conf
 ...
