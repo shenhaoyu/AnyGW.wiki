@@ -22,10 +22,12 @@ CLIENT PUBLIC KEY
 ### Configuration
 ```
 root@cn3:/etc/wireguard# cat wg0.conf
-[Interface]
-PrivateKey = SERVER PRIVATE KEY
 Address = 10.0.0.1/24
+SaveConfig = true
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
 ListenPort = 51820
+PrivateKey = SERVER PRIVATE KEY
 
 [Peer]
 PublicKey = CLIENT PUBLIC KEY
@@ -47,6 +49,14 @@ AllowedIPs = 10.0.0.0/24
 root@cn3:/etc/wireguard# ufw allow 51820/udp
 ```
 
+### IP Forward
+```
+root@cn3:~# cat /etc/sysctl.conf
+...
+net.ipv4.ip_forward=1
+...
+root@cn3:~# sysctl -p
+```
 
 ### Start Process
 ```
