@@ -87,3 +87,35 @@ Dec 23 06:05:00 cn3 systemd[1]: Finished wg-quick@wg0.service - WireGuard via wg
 ```
 
 ### Copy client_beta.conf to client server.
+
+### Add New Peer
+```
+wg genkey | tee peer2_privatekey | wg pubkey > peer2_publickey
+/etc/wireguard/wg0.conf
+...
+[Peer]
+PublicKey = <新客户端的公钥>  # 替换为 peer2_publickey 文件中的内容
+AllowedIPs = 10.0.0.3/32    # 为新客户端分配一个独立 IP
+...
+
+peer2.conf
+...
+[Interface]
+PrivateKey = <新客户端的私钥>  # 替换为 peer2_privatekey 文件中的内容
+Address = 10.0.0.3/24         # 客户端的 IP 地址
+DNS = 8.8.8.8, 1.1.1.1        # 可选的 DNS 配置
+
+[Peer]
+PublicKey = <服务器的公钥>     # 替换为服务器的公钥
+Endpoint = <服务器公网IP>:51820
+AllowedIPs = 0.0.0.0/0, ::/0   # 转发所有流量
+PersistentKeepalive = 25       # 保持连接
+...
+
+
+wg set wg0 peer <新客户端的公钥> allowed-ips 10.0.0.3/32
+wg-quick down wg0
+wg-quick up wg0
+wg show
+```
+
