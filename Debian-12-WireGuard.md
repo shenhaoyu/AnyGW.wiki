@@ -122,3 +122,5 @@ wg-quick up wg0
 wg show
 ```
 
+### FAQ
+Sometime 51820 port is filtred, just change it to 443
