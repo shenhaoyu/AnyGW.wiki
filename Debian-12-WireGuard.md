@@ -22,6 +22,7 @@ CLIENT PUBLIC KEY
 ### Configuration
 ```
 root@cn3:/etc/wireguard# cat wg0.conf
+[Interface]
 Address = 10.0.0.1/24
 SaveConfig = true
 PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
