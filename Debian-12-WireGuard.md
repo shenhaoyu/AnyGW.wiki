@@ -127,7 +127,7 @@ wg show
 Sometime 51820 port is filtred, just change ramdomly
 
 ## Server
-`
+```
 root@cn3:~# cat auto_wgport.sh
 #!/bin/bash
 WG_IF="wg0"
@@ -150,10 +150,10 @@ sed -i "s/^ListenPort = .*/ListenPort = ${NEW_PORT}/" $WG_CONF
 echo $NEW_PORT > $PORT_FILE
 
 echo "$(date '+%Y-%m-%d %H:%M:%S') WireGuard Port updated to ${NEW_PORT}"
-`
+```
 
 ## Client
-`
+```
 root@GL-SFT1200:~# cat update_wgport.sh
 #!/bin/sh
 SERVER_IP="cn3.anygw.com"
@@ -172,7 +172,7 @@ wg set $WG_IF peer $(wg show $WG_IF peers) endpoint ${SERVER_IP}:${NEW_PORT}
 sed -i "s/end_point .*/end_point '${SERVER_IP}:${NEW_PORT}'/" $WG_CONF
 
 echo "$(date '+%F %T') Updated endpoint port to ${NEW_PORT}"
-`
+```
 
 
 
