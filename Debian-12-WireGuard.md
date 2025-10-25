@@ -123,17 +123,59 @@ wg-quick up wg0
 wg show
 ```
 
-### FAQ
-Sometime 51820 port is filtred, just change it to 443
+# FAQ
+Sometime 51820 port is filtred, just change ramdomly
+
+## Server
+`
+root@cn3:~# cat auto_wgport.sh
+#!/bin/bash
+WG_IF="wg0"
+WG_CONF="/etc/wireguard/wg0.conf"
+PORT_FILE="/var/www/html/wgport.txt"
+
+# 生成随机端口（40000~60000 之间）
+NEW_PORT=$((40000 + RANDOM % 20000))
+
+# 立即修改运行中的端口
+wg set $WG_IF listen-port $NEW_PORT
+
+# 替换 wg0.conf 里的 ListenPort
+sed -i "s/^ListenPort = .*/ListenPort = ${NEW_PORT}/" $WG_CONF
+
+# 重启 WireGuard
+#systemctl restart wg-quick@wg0
+
+# 写入端口到网页（供客户端同步）
+echo $NEW_PORT > $PORT_FILE
+
+echo "$(date '+%Y-%m-%d %H:%M:%S') WireGuard Port updated to ${NEW_PORT}"
+`
+
+## Client
+`
+root@GL-SFT1200:~# cat update_wgport.sh
+#!/bin/sh
+SERVER_IP="cn3.anygw.com"
+WG_IF="wgclient"
+WG_CONF="/etc/config/wireguard"
+
+NEW_PORT=$(curl -s http://${SERVER_IP}/wgport.txt)
+if [ -z "$NEW_PORT" ]; then
+  echo "Failed to fetch port"; exit 1
+fi
+
+# 动态切换端口（即时生效）
+wg set $WG_IF peer $(wg show $WG_IF peers) endpoint ${SERVER_IP}:${NEW_PORT}
+
+# 同步写回配置文件
+sed -i "s/end_point .*/end_point '${SERVER_IP}:${NEW_PORT}'/" $WG_CONF
+
+echo "$(date '+%F %T') Updated endpoint port to ${NEW_PORT}"
+`
 
 
-# Pass through udp2raw
 
-Change just client config peer to 127.0.0.1
 
-Server
-`root@cn3:~# ./udp2raw_amd64 -s -l0.0.0.0:443 -r127.0.0.1:55555 -k "StrongPassword" --raw-mode faketcp`
 
-Client
-`root@GL-SFT1200:~# ./udp2raw_mips24kc_le -c -r IP_WG_SERVER:443 -l 127.0.0.1:55555 -k "StrongPassword" --raw-mode faketcp`
 
