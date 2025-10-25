@@ -125,3 +125,15 @@ wg show
 
 ### FAQ
 Sometime 51820 port is filtred, just change it to 443
+
+
+# Pass through udp2raw
+
+Change just client config peer to 127.0.0.1
+
+Server
+`root@cn3:~# ./udp2raw_amd64 -s -l0.0.0.0:443 -r127.0.0.1:55555 -k "StrongPassword" --raw-mode faketcp`
+
+Client
+`root@GL-SFT1200:~# ./udp2raw_mips24kc_le -c -r IP_WG_SERVER:443 -l 127.0.0.1:55555 -k "StrongPassword" --raw-mode faketcp`
+
