@@ -152,6 +152,12 @@ echo $NEW_PORT > $PORT_FILE
 echo "$(date '+%Y-%m-%d %H:%M:%S') WireGuard Port updated to ${NEW_PORT}"
 ```
 
+```
+root@cn3:~# cat /etc/crontab
+50 8    * * *   root    /root/auto_wgport.sh >> /tmp/update_wgport.log 2>&1
+```
+
+
 ## Client
 ```
 root@GL-SFT1200:~# cat update_wgport.sh
@@ -174,6 +180,10 @@ sed -i "s/end_point .*/end_point '${SERVER_IP}:${NEW_PORT}'/" $WG_CONF
 echo "$(date '+%F %T') Updated endpoint port to ${NEW_PORT}"
 ```
 
+```
+root@GL-SFT1200:/etc/crontabs# cat root
+0 3     * * *   /root/update_wgport.sh >> /tmp/update_wgport.log 2>&1
+```
 
 
 
